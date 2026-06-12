@@ -1,0 +1,16 @@
+[Unit]
+Description=YouTube Cast Receiver (Smart TV Emulator)
+After=network.target
+
+[Service]
+Type=simple
+# This assumes the display is :0. If it's Wayland, you might need WAYLAND_DISPLAY.
+Environment="DISPLAY=:0"
+# For X11 authorization, you often need XAUTHORITY
+Environment="XAUTHORITY=%h/.Xauthority"
+# Pointing directly to the extracted binary in the project folder
+ExecStart="/home/froca/git_projects/castlinux/app_extracted/opt/Youtube Cast Receiver/youtube-cast-receiver"
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

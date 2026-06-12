@@ -1,0 +1,5 @@
+app_extracted/
+node_modules/
+package.json
+package-lock.json
+*.deb
